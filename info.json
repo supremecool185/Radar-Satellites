@@ -1,0 +1,9 @@
+{
+    "name": "radar-satellites",
+    "version": "0.1.0",
+    "title": "Radar Satellites",
+    "author": "Supremecool",
+    "factorio_version": "2.1",
+    "dependencies": ["space-age >= 2.1", "+ custom-bonus-gui"],
+    "description": "Launch satellites to gain permenant radar coverage on each planet"
+  }
