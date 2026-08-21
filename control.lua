@@ -25,16 +25,17 @@ script.on_event(defines.events.on_cargo_pod_finished_ascending,
     function(event)
         local pod = event.cargo_pod
         if pod.cargo_pod_origin == nil then return end
-        
-        local surfaces = storage.satellite_surfaces
-        local S = surfaces[pod.cargo_pod_origin.surface.planet.name]
-        if S == nil then log("Tried to make a satellite on a surface with no initalized storage") return end
 
         if
             pod.cargo_pod_destination.type == defines.cargo_destination.orbit
             and
             pod.get_inventory(defines.inventory.cargo_unit).get_item_count_filtered({name = "radar-satellite"}) > 0
         then 
+
+            local surfaces = storage.satellite_surfaces
+            local S = surfaces[pod.cargo_pod_origin.surface.planet.name]
+            if S == nil then log("Tried to make a satellite on a surface with no initalized storage") return end
+
             S.total = S.total + 1
             
             if script.active_mods["custom-bonus-gui"] ~= nil then
