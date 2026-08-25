@@ -61,7 +61,7 @@ data:extend{
         energy_per_nearby_scan = "9J",
         max_distance_of_nearby_sector_revealed = 5,
         energy_per_sector = "1000J",
-        max_distance_of_sector_revealed = 200,
+        max_distance_of_sector_revealed = 50,
         energy_source = {
             type = "void"
         },
